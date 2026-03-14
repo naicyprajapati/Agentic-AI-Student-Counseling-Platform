@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Sora:wght@100..800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sora: "Sora", sans-serif;
+  --font-outfit: "Outfit", sans-serif;
+
+  --color-charcoal: #0a0a0f;
+  --color-charcoal-light: #15151a;
+  --color-cyan: #00f0ff;
+  --color-magenta: #ff0055;
+  --color-neon-blue: #22d3ee;
+  --color-deep-space: #030305;
+  --color-slate-900: #0f172a;
+
+  --shadow-neon-cyan: 0 0 20px -5px var(--color-cyan);
+  --shadow-neon-magenta: 0 0 20px -5px var(--color-magenta);
+  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+@layer base {
+  body {
+    @apply text-white font-outfit antialiased selection:bg-cyan selection:text-deep-space;
+    /* High-quality Slate to Black Gradient Background */
+    background: radial-gradient(circle at 50% -20%, #1e293b, #0f172a, #030305);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 shadow-glass;
+  }
+
+  .glass-card {
+    @apply bg-[#0a0a0f]/80 backdrop-blur-md border border-white/5 transition-all duration-500;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.course-image-overlay {
+  background: linear-gradient(to top, #0a0a0f, transparent);
+}
